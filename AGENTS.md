@@ -6,14 +6,14 @@ Durable project facts and rules for agents and maintainers. Public repository; n
 
 - Cloudflare Workers + static assets site for Dr Iliana Valiullina (international law scholar and language teacher).
 - Primary commercial goal: paying online students.
-- Homepage leads with **Legal English** and **Russian for Lawyers**.
-- Secondary offers: language lessons, intensive programmes, Russian-law courses, academic coaching.
+- Homepage leads with **Legal English**, **Academic English**, and language lessons.
+- Secondary offers: academic coaching, then intensive programmes and Russian-law courses (kept online; linked from the footer, not the main navigation).
 - Academic credibility is visible on the homepage; the long CV and research detail live at `/academic/`.
 - Main conversion action: free 15-minute consultation at `/lessons/` (Cal.com embed + fallback).
 
 ## Key routes (English)
 
-- `/` — commercial homepage (Legal English & Russian for Lawyers first)
+- `/` — commercial homepage (Legal English, Academic English, and language lessons first; Russian law lower down)
 - `/lessons/` — booking page (Cal.com free 15-min consultation calendar only; paid events from `/language-lessons/`)
 - `/language-lessons/` — full public USD price list and lesson descriptions
 - `/online-intensive-programmes/` — intensive programmes
