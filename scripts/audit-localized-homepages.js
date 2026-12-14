@@ -42,8 +42,11 @@ if (lessonPackagePriceCopy.test(englishHome)) {
 if (!englishHome.includes('Single 60-minute lessons are listed on the language lessons page, and a free 15-minute consultation is available.')) {
   throw new Error('public/index.html: public prices must name single lessons and the free consultation');
 }
+if (!englishHome.includes('class="lesson-chip lesson-chip-featured">Legal English $75/60min')) {
+  throw new Error('public/index.html: featured chip must be Legal English $75/60min');
+}
 if (!englishHome.includes('Russian for Lawyers · $120/60min')) {
-  throw new Error('public/index.html: featured chip must use the flat Russian for Lawyers price');
+  throw new Error('public/index.html: Russian for Lawyers chip must keep the flat price');
 }
 if (englishHome.includes('Russian for Lawyers · from $120')) {
   throw new Error('public/index.html: featured chip must not say from $120');
@@ -88,7 +91,7 @@ for (const code of pages) {
   }
 
   if (!source.includes(featuredChipCopy[code])) {
-    throw new Error(`${file}: featured chip must use the flat Russian for Lawyers price`);
+    throw new Error(`${file}: Russian for Lawyers chip must keep the flat price`);
   }
 
   if (source.includes(featuredFromPrice[code])) {
@@ -120,10 +123,17 @@ for (const code of pages) {
     throw new Error(`${file}: missing featured + secondary lesson chips`);
   }
 
-  const featuredChip = source.match(/<a href="([^"]+)" class="lesson-chip lesson-chip-featured">/);
-  const featuredHref = 'https://cal.com/iliana-valiullina/russian-for-lawyers?utm_source=site&amp;utm_medium=homepage&amp;utm_campaign=russian-for-lawyers';
-  if (!featuredChip || featuredChip[1] !== featuredHref) {
-    throw new Error(`${file}: featured chip should point to the russian-for-lawyers Cal.com event`);
+  const featuredLegalChip = {
+    ar: 'الإنجليزية القانونية 75 $/60 دقيقة',
+    zh: '法律英语 75 美元/60分钟',
+    fr: 'Anglais juridique 75 $/60 min',
+    ru: 'Юридический английский 75 $/60 мин',
+    es: 'Inglés jurídico 75 $/60 min',
+  };
+  const featuredChip = source.match(/<a href="([^"]+)" class="lesson-chip lesson-chip-featured">([^<]*)</);
+  const featuredHref = 'https://cal.com/iliana-valiullina/legal-english-lesson?utm_source=site&amp;utm_medium=homepage&amp;utm_campaign=legal-english-lesson';
+  if (!featuredChip || featuredChip[1] !== featuredHref || featuredChip[2] !== featuredLegalChip[code]) {
+    throw new Error(`${file}: featured chip should be Legal English $75 on the legal-english-lesson Cal.com event`);
   }
 
   const mobilePrimary = [...source.matchAll(/<a href="([^"]+)" class="w-full text-center py-3 text-sm font-semibold rounded-2xl bg-\[#0D3B66\] text-white/g)].map((match) => match[1]);

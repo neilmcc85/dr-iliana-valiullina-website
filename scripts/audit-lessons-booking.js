@@ -117,7 +117,8 @@ assert(home.includes('Russian for Lawyers is $120'), 'public/index.html: homepag
 assert(home.includes('Russian for Business is $90 (professional Russian for clients, companies, and negotiations). Russian for Lawyers is $120 (legal Russian).'), 'public/index.html: public prices must list Russian for Business $90 apart from Russian for Lawyers $120');
 assert(home.includes('Book a free 15-minute consult'), 'public/index.html: primary CTA should use the shorter consult label');
 assert((home.match(/<header[\s\S]*?btn-primary[\s\S]*?<\/header>/) || []).length === 1, 'public/index.html: hero should keep one primary CTA');
-assert(home.includes('Russian for Lawyers · $120/60min'), 'public/index.html: featured chip must use the flat Russian for Lawyers price');
+assert(home.includes('class="lesson-chip lesson-chip-featured">Legal English $75/60min'), 'public/index.html: featured chip must be Legal English $75/60min');
+assert(home.includes('Russian for Lawyers · $120/60min'), 'public/index.html: Russian for Lawyers chip must keep the flat price');
 assert(!home.includes('Russian for Lawyers · from $120'), 'public/index.html: featured chip must not say from $120');
 assert(home.includes('Legal English $75/60min'), 'public/index.html: Legal English chip must be $75');
 assert(home.includes('Academic English $85'), 'public/index.html: Academic English chip must be $85');
@@ -157,12 +158,12 @@ for (const file of englishLessonPages) {
 }
 
 const homepageChipSlugs = [
-  'russian-for-lawyers',
   'legal-english-lesson',
   'academic',
   'language-lesson',
-  'russian-for-business',
   'general-russian',
+  'russian-for-business',
+  'russian-for-lawyers',
 ];
 
 function chipHrefs(html) {
@@ -229,7 +230,9 @@ for (const file of homePages) {
   for (const snippet of homepageLegalEnglishPrice[file]) {
     assert(html.includes(snippet), `${file}: missing Legal English $75 copy: ${snippet}`);
   }
-  assert(html.includes(homepageFeaturedChip[file]), `${file}: featured chip must use the flat Russian for Lawyers price`);
+  assert(html.includes(homepageFeaturedChip[file]), `${file}: Russian for Lawyers chip must keep the flat price`);
+  const featured = html.match(/<a href="([^"]+)" class="lesson-chip lesson-chip-featured">/);
+  assert(featured && featured[1] === calHref('legal-english-lesson', 'homepage'), `${file}: featured chip must link to the Legal English lesson`);
   assert(!html.includes(homepageFromPrice[file]), `${file}: featured chip must not use a from-price`);
   assert(html.includes(homepageBusinessVersusLawyers[file]), `${file}: public prices must distinguish Russian for Business $90 from Russian for Lawyers $120`);
 }
